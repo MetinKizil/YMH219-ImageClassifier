@@ -31,6 +31,8 @@ Denemek için **Görüntü Seç** ile `test-images` klasöründen bir resim aç.
 - JPG/PNG görüntü seçme ve PictureBox'ta gösterme
 - Tahmin edilen kategori, güven skoru ve tüm sınıfların olasılıkları
 - Güven %60'ın altındaysa "emin değil" uyarısı
+- **Klasör Tahmini** ile bir klasördeki (alt klasörler dahil) tüm resimleri toplu tahmin etme
+- Sonuç listesi ve **Sonuçları Kaydet (CSV)** ile dosyaya kaydetme
 - **Modeli Eğit** ile kendi veri setinden yeni model eğitme
 - Geçersiz dosya, eksik model ve yetersiz veri için hata mesajları
 
@@ -63,6 +65,9 @@ Uygulamada **Modeli Eğit** düğmesiyle bu klasörü (depodaki `data`) seç. Ye
 | `Dataset` | Etiketli resim klasörünü okuma |
 | `ModelTrainer` | Modeli eğitme, sınama, kaydetme |
 | `ImageClassifier` | Modeli yükleme ve tahmin |
+| `ImageFile` | Resim dosyasını okuma ve doğrulama |
+| `PredictionRecord` | Bir dosyanın tahmin sonucu |
+| `CsvExporter` | Sonuçları CSV dosyasına yazma |
 | `MainForm` | Arayüz |
 
 ## Ekran Görüntüleri
