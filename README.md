@@ -24,6 +24,8 @@ dotnet run
 
 Eğitilmiş model (`models/model.zip`) depodadır; tahmin için eğitim gerekmez.
 
+Denemek için **Görüntü Seç** ile `test-images` klasöründen bir resim aç. Bu resimler eğitimde kullanılmadı.
+
 ## Temel Özellikler
 
 - JPG/PNG görüntü seçme ve PictureBox'ta gösterme
@@ -34,8 +36,10 @@ Eğitilmiş model (`models/model.zip`) depodadır; tahmin için eğitim gerekmez
 
 ## Veri Seti ve Eğitim
 
-- Kaynak: TensorFlow [flower_photos](https://storage.googleapis.com/download.tensorflow.org/example_images/flower_photos.tgz) veri seti. Fotoğraflar Creative Commons Attribution lisanslıdır; fotoğrafçıların listesi arşivdeki `LICENSE.txt` dosyasındadır.
-- Kullanılan alt küme: 3 kategori, her birinden 150 resim (toplam 450). Resimler depoya eklenmemiştir.
+- Kaynak: TensorFlow [flower_photos](https://storage.googleapis.com/download.tensorflow.org/example_images/flower_photos.tgz) veri seti. Fotoğraflar Creative Commons Attribution (CC BY 2.0) lisanslıdır; fotoğrafçıların listesi [LICENSE-fotograflar.txt](LICENSE-fotograflar.txt) dosyasındadır.
+- Kullanılan alt küme: 3 kategori, her birinden 150 resim (toplam 450), `data` klasöründe.
+- `test-images`: eğitimde kullanılmayan 60 resim (kategori başına 20); model 56 tanesini doğru tahmin etti.
+- Klasör adları İngilizce asıllarından (daisy, roses, sunflowers) Türkçeye çevrilmiştir.
 - Yöntem: Hazır MobileNetV2 ağıyla aktarımlı öğrenme (transfer learning)
 - Ortam: CPU
 - Verinin %20'si sınama için ayrıldı; sınama doğruluğu **%92,8**
@@ -49,7 +53,7 @@ data/
   aycicegi/
 ```
 
-Uygulamada **Modeli Eğit** düğmesiyle bu klasörü seç. Yeni model uygulamanın çalıştığı klasördeki `models/model.zip` dosyasına yazılır. İlk eğitimde temel ağ internetten indirilir.
+Uygulamada **Modeli Eğit** düğmesiyle bu klasörü (depodaki `data`) seç. Yeni model uygulamanın çalıştığı klasördeki `models/model.zip` dosyasına yazılır. İlk eğitimde temel ağ internetten indirilir.
 
 ## Sınıf Yapısı
 

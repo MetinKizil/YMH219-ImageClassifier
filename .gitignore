@@ -3,6 +3,3 @@ obj/
 .vs/
 *.user
 *.suo
-# eğitim ve deneme görüntüleri depoya eklenmez
-data/
-test-images/
