@@ -1,0 +1,71 @@
+# YMH219 - ML.NET ile Görüntü Sınıflandırma
+
+Nesne Tabanlı Programlama (YMH 219) dersi için, seçilen çiçek fotoğrafının **papatya**, **gül** veya **ayçiçeği** olduğunu tahmin eden Windows Forms uygulaması.
+
+**Öğrenci:** Muhammed Metin Kızıl
+**Öğrenci No:** 250541038
+
+## Kullanılan Teknolojiler / NuGet Paketleri
+
+- C# / .NET 8, Windows Forms
+- `Microsoft.ML` 3.0.1
+- `Microsoft.ML.Vision` 3.0.1
+- `SciSharp.TensorFlow.Redist` 2.3.1
+
+## Kurulum ve Çalıştırma
+
+Gereksinim: 64 bit Windows ve .NET 8 SDK. İlk derlemede paketler indirilir (TensorFlow yaklaşık 200 MB).
+
+```bash
+dotnet run
+```
+
+Eğitilmiş model (`models/model.zip`) depodadır; tahmin için eğitim gerekmez.
+
+## Temel Özellikler
+
+- JPG/PNG görüntü seçme ve PictureBox'ta gösterme
+- Tahmin edilen kategori, güven skoru ve tüm sınıfların olasılıkları
+- Güven %60'ın altındaysa "emin değil" uyarısı
+- **Modeli Eğit** ile kendi veri setinden yeni model eğitme
+- Geçersiz dosya, eksik model ve yetersiz veri için hata mesajları
+
+## Veri Seti ve Eğitim
+
+- Kaynak: TensorFlow [flower_photos](https://storage.googleapis.com/download.tensorflow.org/example_images/flower_photos.tgz) veri seti. Fotoğraflar Creative Commons Attribution lisanslıdır; fotoğrafçıların listesi arşivdeki `LICENSE.txt` dosyasındadır.
+- Kullanılan alt küme: 3 kategori, her birinden 150 resim (toplam 450). Resimler depoya eklenmemiştir.
+- Yöntem: Hazır MobileNetV2 ağıyla aktarımlı öğrenme (transfer learning)
+- Ortam: CPU
+- Verinin %20'si sınama için ayrıldı; sınama doğruluğu **%92,8**
+
+Yeniden eğitmek için her alt klasörü bir kategori olan bir klasör hazırla (kategori başına en az 10 resim):
+
+```
+data/
+  papatya/
+  gul/
+  aycicegi/
+```
+
+Uygulamada **Modeli Eğit** düğmesiyle bu klasörü seç. Yeni model uygulamanın çalıştığı klasördeki `models/model.zip` dosyasına yazılır. İlk eğitimde temel ağ internetten indirilir.
+
+## Sınıf Yapısı
+
+| Sınıf | Görevi |
+|---|---|
+| `ModelInput`, `ModelOutput` | Modelin girdi ve çıktı verisi |
+| `Dataset` | Etiketli resim klasörünü okuma |
+| `ModelTrainer` | Modeli eğitme, sınama, kaydetme |
+| `ImageClassifier` | Modeli yükleme ve tahmin |
+| `MainForm` | Arayüz |
+
+## Ekran Görüntüleri
+
+_(en az 2 ekran görüntüsü eklenecek)_
+
+## Bilinen Sınırlamalar
+
+- Model yalnızca üç kategoriyi bilir; çiçek olmayan bir resim için de bunlardan birini seçer.
+- Küçük veri setiyle eğitildiği için doğruluk değeri 90 civarında resimlik bir sınama kümesine dayanır.
+- Yalnızca JPG ve PNG desteklenir.
+- Yeniden eğitilen model, depodaki modeli otomatik olarak değiştirmez.
