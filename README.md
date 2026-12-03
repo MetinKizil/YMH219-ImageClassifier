@@ -61,7 +61,17 @@ Uygulamada **Modeli Eğit** düğmesiyle bu klasörü seç. Yeni model uygulaman
 
 ## Ekran Görüntüleri
 
-_(en az 2 ekran görüntüsü eklenecek)_
+**Ayçiçeği tahmini**
+
+![Ayçiçeği tahmini](screenshots/aycicegi-tahmini.png)
+
+Fotoğraf: [Guttorm Flatabø](https://www.flickr.com/photos/dittaeva/193874852/), CC BY 2.0
+
+**Gül tahmini**
+
+![Gül tahmini](screenshots/gul-tahmini.png)
+
+Görsel: [Biodiversity Heritage Library](https://www.flickr.com/photos/biodivlibrary/17051448596/), CC BY 2.0
 
 ## Bilinen Sınırlamalar
 
