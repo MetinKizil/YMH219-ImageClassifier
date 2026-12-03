@@ -14,7 +14,9 @@ Nesne Tabanlı Programlama (YMH 219) dersi için, seçilen çiçek fotoğrafın�
 
 ## Kurulum ve Çalıştırma
 
-Gereksinim: 64 bit Windows ve .NET 8 SDK. İlk derlemede paketler indirilir (TensorFlow yaklaşık 200 MB).
+Gereksinim: 64 bit Windows ve .NET 8 SDK (veya ".NET masaüstü geliştirme" yüklü Visual Studio 2022). İlk derlemede internet gerekir; paketler indirilir (TensorFlow yaklaşık 200 MB).
+
+TensorFlow açılmazsa Microsoft Visual C++ Redistributable (x64) kurulu olmalıdır.
 
 ```bash
 dotnet run
