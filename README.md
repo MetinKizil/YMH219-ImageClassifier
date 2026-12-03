@@ -84,6 +84,12 @@ Fotoğraf: [Guttorm Flatabø](https://www.flickr.com/photos/dittaeva/193874852/)
 
 Görsel: [Biodiversity Heritage Library](https://www.flickr.com/photos/biodivlibrary/17051448596/), CC BY 2.0
 
+**Klasörden toplu tahmin**
+
+![Klasörden toplu tahmin](screenshots/toplu-tahmin.png)
+
+Fotoğraf: [Anantha V](https://www.flickr.com/photos/anantnv/18195689904/), CC BY 2.0
+
 ## Bilinen Sınırlamalar
 
 - Model yalnızca üç kategoriyi bilir; çiçek olmayan bir resim için de bunlardan birini seçer.
